@@ -9,7 +9,7 @@
  <div class="photo-frame">
   <div class="photo-stage" [class.empty]="photos.length===0">
    <img *ngIf="photos.length" [src]="photos[activePhoto]" alt="Our memory">
-   <div *ngIf="!photos.length" class="empty-photo"><span>♡</span><b>Your favorite moments</b><small>Please wait my loveeeeee, this may take some time to load hehehe</small></div>
+   <div *ngIf="!photos.length" class="empty-photo"><span>♡</span><b>Your favorite moments</b><small>Please wait my loveeeeee</small></div>
    <button *ngIf="photos.length" class="photo-arrow previous" (click)="previousPhoto()" aria-label="Previous picture">‹</button>
    <button *ngIf="photos.length" class="photo-arrow next" (click)="nextPhoto()" aria-label="Next picture">›</button>
    <div *ngIf="photos.length" class="photo-count">{{activePhoto+1}} / {{photos.length}}</div>
