@@ -1,7 +1,8 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 @Component({selector:'app-root',standalone:true,imports:[CommonModule],templateUrl:'./app.component.html',styleUrl:'./app.component.css'})
 export class AppComponent implements OnInit,OnDestroy {
+ constructor(private cdr: ChangeDetectorRef) {}
  now=new Date(); daysTogether=0; countdown={days:0,hours:0,minutes:0,seconds:0};
  letterOpen=false; surpriseOpen=false; hugSent=false; activeWish=0; activePhoto=0;
  musicPlaying=false;
@@ -31,7 +32,7 @@ export class AppComponent implements OnInit,OnDestroy {
    const response=await fetch('assets/memories/photos.json');
    if(!response.ok)return;
    const files=await response.json();
-   if(Array.isArray(files)){const folderPhotos=files.filter((file:string)=>typeof file==='string').map((file:string)=>`assets/memories/${file}`);if(folderPhotos.length){this.photos=[...folderPhotos,...this.photos];this.activePhoto=0;this.startSlideshow();this.preloadNextPhotos();}}
+   if(Array.isArray(files)){const folderPhotos=files.filter((file:string)=>typeof file==='string').map((file:string)=>`assets/memories/${file}`);if(folderPhotos.length){this.photos=[...folderPhotos,...this.photos];this.activePhoto=0;this.startSlideshow();this.preloadNextPhotos();this.cdr.detectChanges();}}
   }catch{}
  }
  private preloadNextPhotos(){
