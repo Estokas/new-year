@@ -1,0 +1,10 @@
+{
+ "$schema":"./node_modules/@angular/cli/lib/config/schema.json","version":1,"newProjectRoot":"projects",
+ "projects":{"love-new-year-2027":{"projectType":"application","root":"","sourceRoot":"src","prefix":"app","architect":{
+  "build":{"builder":"@angular/build:application","options":{"outputPath":"dist/love-new-year-2027","index":"src/index.html","browser":"src/main.ts","polyfills":["zone.js"],"tsConfig":"tsconfig.app.json","assets":["src/assets"],"styles":["src/styles.css"]},"configurations":{"production":{"outputHashing":"all"},"development":{"optimization":false,"sourceMap":true}},"defaultConfiguration":"production"},
+  "serve":{"builder":"@angular/build:dev-server","configurations":{"production":{"buildTarget":"love-new-year-2027:build:production"},"development":{"buildTarget":"love-new-year-2027:build:development"}},"defaultConfiguration":"development"}
+ }}
+},
+"cli": {
+  "analytics": "c2ab51c4-9cc4-4bc5-89e3-9f7ec3ac1420"
+}
