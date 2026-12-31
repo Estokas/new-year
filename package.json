@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "ng serve",
-    "build": "ng build",
+    "start": "npx ng serve",
+    "build": "npx ng build",
     "convert-memories": "node scripts/convert-heic.mjs"
   },
   "dependencies": {
