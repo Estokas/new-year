@@ -31,8 +31,14 @@ export class AppComponent implements OnInit,OnDestroy {
    const response=await fetch('assets/memories/photos.json');
    if(!response.ok)return;
    const files=await response.json();
-   if(Array.isArray(files)){const folderPhotos=files.filter((file:string)=>typeof file==='string').map((file:string)=>`assets/memories/${file}`);if(folderPhotos.length){this.photos=[...folderPhotos,...this.photos];this.activePhoto=0;this.startSlideshow();}}
+   if(Array.isArray(files)){const folderPhotos=files.filter((file:string)=>typeof file==='string').map((file:string)=>`assets/memories/${file}`);if(folderPhotos.length){this.photos=[...folderPhotos,...this.photos];this.activePhoto=0;this.startSlideshow();this.preloadNextPhotos();}}
   }catch{}
+ }
+ private preloadNextPhotos(){
+  for(let offset=1;offset<=3;offset++){
+   const photo=this.photos[(this.activePhoto+offset)%this.photos.length];
+   if(photo){const image=new Image();image.src=photo;}
+  }
  }
  playMusic(){
   const audio=document.querySelector<HTMLAudioElement>('audio.love-music');
@@ -53,8 +59,8 @@ export class AppComponent implements OnInit,OnDestroy {
   let remaining=files.length;if(!remaining)return;
   files.forEach(file=>{const reader=new FileReader();reader.onload=()=>{if(typeof reader.result==='string'){this.photos.push(reader.result);this.savePhotos();remaining--;if(!remaining){this.activePhoto=Math.max(0,this.photos.length-files.length);this.startSlideshow();}}};reader.readAsDataURL(file);});
  }
- nextPhoto(){if(!this.photos.length)return;this.activePhoto=(this.activePhoto+1)%this.photos.length;}
- previousPhoto(){if(!this.photos.length)return;this.activePhoto=(this.activePhoto-1+this.photos.length)%this.photos.length;}
+ nextPhoto(){if(!this.photos.length)return;this.activePhoto=(this.activePhoto+1)%this.photos.length;this.preloadNextPhotos();}
+ previousPhoto(){if(!this.photos.length)return;this.activePhoto=(this.activePhoto-1+this.photos.length)%this.photos.length;this.preloadNextPhotos();}
  removeCurrentPhoto(){if(!this.photos.length)return;this.photos.splice(this.activePhoto,1);this.activePhoto=Math.min(this.activePhoto,Math.max(0,this.photos.length-1));this.savePhotos();if(!this.photos.length&&this.slideshowTimer)clearInterval(this.slideshowTimer);}
  private startSlideshow(){if(this.slideshowTimer)clearInterval(this.slideshowTimer);this.slideshowTimer=setInterval(()=>this.nextPhoto(),4000);}
  private savePhotos(){try{localStorage.setItem('our-memories',JSON.stringify(this.photos.filter(photo=>photo.startsWith('data:'))));}catch{}}
